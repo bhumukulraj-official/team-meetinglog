@@ -1,33 +1,36 @@
 # Testing and acceptance — MeetingLog
 
-Proposed plan; **no tests have been executed and no acceptance passed**.
+Status: **cases defined; execution not yet recorded**. Use synthetic team users, calls and tasks. Every case needs fixture, environment, result, timestamp, reviewer and sanitized evidence.
 
-## Feature traceability
-| Test / requirement | Scenario | Expected evidence |
-|---|---|---|
-| AT-01 / F1 | Create a call record with company, attendees, date, and notes the rep types | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-02 / F2 | Add tasks on that call with an owner and a due date | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-03 / F3 | Show those tasks on an internal board | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
-| AT-04 / F4 | Export the approved tasks as CSV. The preview does not call a CRM | Approved fixture exercises the workflow; operator verifies persisted result or exported artifact, correct permission and a clear error for invalid input. |
+## Feature acceptance cases
 
-## Domain-specific review
-- Verify the exact sequence `draft → noted → tasks_added → exported` on approved fixtures, including a rejected/failed branch; record actual transition guards in implementation tests.
-- Validate the entity relationships in ARCHITECTURE.md: deleting or editing one call note cannot corrupt related task records; archived records follow the agreed retention policy.
-- Review each product-specific constraint below with a named business owner, not only a developer:
-- Notes are typed by the rep. Nothing is transcribed.
-- CSV export is the only output in the preview.
-- Do not add a recording upload to this preview.
+| ID | Feature | Pass case | Fail case |
+|---|---|---|---|
+| ML-F1-P / ML-F1-F | Typed call records | **Pass:** a rep creates a valid typed call with author/time zone/version and sees it in the team list. | **Fail:** invalid fields or stale version leaves the prior record unchanged; task owner/anonymous cannot create/read unrelated calls; cross-team access is denied; no recording/transcription occurs. |
+| ML-F2-P / ML-F2-F | Tasks/owner/due | **Pass:** an authorized user creates a task linked to a call with a valid team owner, due date and initial status. | **Fail:** invalid owner/date/status or stale call leaves the task unchanged; task owner cannot reassign/edit others; anonymous/cross-team access is denied. |
+| ML-F3-P / ML-F3-F | Internal board | **Pass:** authorized users move tasks through configured columns with version/audit and deterministic ordering. | **Fail:** invalid transition or stale version leaves the prior column unchanged; task owner cannot move unassigned tasks/change columns; anonymous/cross-team access is denied. |
+| ML-F4-P / ML-F4-F | Approved CSV export | **Pass:** the approved filter produces CSV with task/call reference, owner, due/status and approved columns with formula escaping. | **Fail:** no approved tasks is a true empty state; export failure is retryable and leaves tasks unchanged; task owner/anonymous cannot export unless granted; cross-team export is denied. |
 
-## Automated checks before release
-- Unit: validation boundaries, state guards, deterministic totals/rules and timezone-sensitive dates. Financial units must survive save/read/export without a 100x error.
-- Integration: DB constraints, provider sandbox request/response mapping, denied OAuth scope, timeout/rate limit and expired credentials. No mock-only “production ready” claim.
-- Retry/concurrency: resend one input/event twice, crash after persistence and retry, then prove no duplicate irreversible action. Test concurrent requests to a scarce slot/stock/ticket when applicable.
-- Access control: anonymous user denied on private routes; user A cannot read/update user B objects; operator access cannot disclose secrets. Worker-only configuration permissions tested instead of irrelevant signup tests.
-- Abuse: oversize/malformed upload, injected HTML/script, invalid webhook signature and unsafe URLs where those surfaces exist.
-- End-to-end: approved fixture through F1–F4 to final visible artifact/history; UI loading/empty/error/retry states and keyboard/mobile checks where UI exists.
+## State, permission and audit checks
 
-## Operational acceptance
-Deploy staging, run smoke test, restore backup into isolated storage/database and verify one representative record/artifact. Validate error notifications without posting private data. Record tested provider sandbox versus production clearly, with consent for any production test transaction.
+- Verify every transition in `PILOT_SPEC.md` §"State and action rules", including reopen, soft delete/restore and export failure.
+- Test rep versus task owner versus team lead on direct IDs, assignment/reassignment, board columns and export rights.
+- Test concurrent board moves and call/task edits; stale versions cannot overwrite silently.
+- Verify CSV filter/columns/order/formula escaping and idempotent re-export; deleted records follow ML-05.
+
+## Security and operational checks
+
+- Anonymous/cross-team users cannot read calls, tasks, board or exports; worker cannot approve/reassign/delete.
+- Call/task data is absent from logs/public URLs; edit/delete audit and retention are verified.
+- Staging smoke, backup restore and one representative call/task/board/export verification are recorded before M3.
 
 ## Release gate / evidence register
-No unresolved critical/high security or data-loss defects; business owner approves F1–F4 and exclusions. Record test ID, fixture, environment, result, timestamp, sanitized screenshot/log and reviewer in the actual handover. All current results are **NOT RUN**. Numeric load/accuracy targets require agreed representative samples; no benchmark is invented here.
+
+No unresolved critical/high security, cross-team access, task-integrity, audit-loss or data-loss defect is accepted. The team lead approves F1–F4, fields/columns/permissions/export/audit rules and exclusions. All current results are **NOT RUN**.
+
+| Evidence item | Required record |
+|---|---|
+| Test execution | Test ID, fixture ID, environment, result, timestamp and reviewer |
+| Call/task evidence | Call/task version, owner/assignment, board transition and audit |
+| Export evidence | Export ID, approved filter/columns, formula escaping and retry result |
+| Handover | Accepted limitations, retention owner and client signatory |

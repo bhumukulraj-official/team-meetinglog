@@ -28,8 +28,13 @@ Quote line items on the studio API use rupees.
 Audio upload, transcription, live CRM sync, multiple CRM connectors. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
 
 ## Still open before a quote is sent
-- Tax inclusive or exclusive
-- Revisions included
-- Whether a contract signature is required
-- Quote valid-until date
-- Warranty, support, cancellation and IP terms
+
+| Item | Owner | Status | Due gate / build impact |
+|---|---|---|---|
+| ML-01 call fields/required values/time zone/retention | Client team lead | Open — blocker | M1; blocks calls |
+| ML-02 task statuses/board columns/transitions/ordering/done approval | Client team lead | Open — blocker | M1; blocks tasks/board |
+| ML-03 rep/task-owner/team-lead permissions/assignment/export rights | Client team lead | Open — blocker | M1; blocks access/export |
+| ML-04 approved-task filter/CSV columns/formula escaping/retention | Client team lead | Open — blocker | M2; blocks export |
+| ML-05 edit/delete/restore audit/soft-delete/history visibility | Client team lead | Open — blocker | M2; blocks audit |
+| ML-06 call/task/user fixtures, acceptance signatory and retention | Client owner | Open — blocker | M2/M3; blocks acceptance |
+| ML-07 tax inclusive/exclusive, revisions, contract signature, quote validity, warranty, support, cancellation and IP | Studio lead + Client owner | Open — commercial gate | Blocks quote/contract |

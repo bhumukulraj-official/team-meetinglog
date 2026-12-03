@@ -1,6 +1,6 @@
 # MeetingLog - Call Notes and Tasks
 
-- Provisional development budget: **₹18,000** (bounded pilot MVP); within the owner's ₹2,000–₹50,000 range. Tax treatment is unconfirmed.
+- Provisional development budget: **₹30,500** (bounded pilot MVP); within the ₹25,000–₹35,000 project range. Tax treatment is unconfirmed.
 - Intended buyer: B2B Sales Team. This describes a target persona, not a verified customer.
 - Build concept: A rep types call notes and tasks, reviews them on a board, and exports CSV. No recording and no transcript.
 - Client preview: seeded screens cover the pilot. No model API and no live provider account.

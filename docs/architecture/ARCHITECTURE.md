@@ -3,7 +3,7 @@
 Status: approved minimal design. No source code, migrations or runtime behavior is claimed to exist.
 
 ## Deployment shape and modules
-**Next.js full-stack application with server-side domain modules.** Prefer one deployable business backend to keep the ₹18,000 envelope realistic. Preview stack: `Next.js, PostgreSQL`. Select maintained supported versions during implementation. Build the client preview without a language, speech, vision, or image model. Seeded data must be enough to click through F1–F4 without a provider account.
+**Next.js full-stack application with server-side domain modules.** Prefer one deployable business backend to keep the ₹30,500 envelope realistic. Preview stack: `Next.js, PostgreSQL`. Select maintained supported versions during implementation. Build the client preview without a language, speech, vision, or image model. Seeded data must be enough to click through F1–F4 without a provider account.
 
 Modules: identity/configuration → call note, task. UI requests pass through server-side validation and domain permissions before database writes or provider calls. For a worker-only tool, configuration uses an operator-only file/environment, not unnecessary registration screens.
 

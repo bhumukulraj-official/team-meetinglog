@@ -23,8 +23,8 @@ A rep types call notes and tasks, reviews them on a board, and exports CSV. No r
 - **F4:** Export the approved tasks as CSV. The preview does not call a CRM.
 
 ## Budget the request would carry
-- Proposed: ₹18,000
-- Same amount in paise for `POST /requests`: 1800000
+- Proposed: ₹30,500
+- Same amount in paise for `POST /requests`: 3050000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set

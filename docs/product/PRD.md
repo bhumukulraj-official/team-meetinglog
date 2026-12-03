@@ -1,6 +1,6 @@
 # Product requirements — MeetingLog
 
-Status: approved for build. Budget envelope: ₹18,000.
+Status: approved for build. Budget envelope: ₹30,500.
 
 ## Business problem
 Reps leave call notes in a notebook, so follow-up tasks never reach the pipeline. The original business claims are supplied assumptions, not independently validated market statistics.

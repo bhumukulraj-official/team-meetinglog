@@ -32,7 +32,7 @@ export async function createDatabase(databaseUrl: string): Promise<Database> {
     if (rawTarget === 'memory' || rawTarget === '' || rawTarget === ':memory:') {
       pg = await PGlite.create('memory://');
     } else {
-      const resolvedDir = path.resolve(process.cwd(), rawTarget);
+      const resolvedDir = path.resolve(/*turbopackIgnore: true*/ process.cwd(), rawTarget);
       await fs.mkdir(path.dirname(resolvedDir), { recursive: true });
       pg = await PGlite.create(resolvedDir);
     }

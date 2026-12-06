@@ -26,7 +26,8 @@
     "db:migrate": "tsx scripts/migrate.ts up",
     "db:migrate:down": "tsx scripts/migrate.ts down",
     "db:seed": "tsx scripts/seed.ts",
-    "db:seed:volume": "tsx scripts/seed-volume.ts"
+    "db:seed:volume": "tsx scripts/seed-volume.ts",
+    "smoke:staging": "tsx scripts/staging-smoke.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.1",

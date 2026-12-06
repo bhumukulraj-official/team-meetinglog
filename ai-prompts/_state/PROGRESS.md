@@ -33,8 +33,8 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 60-self-review-and-human-pass | DONE | `9c2f286` | Audited full branch diff against `01-AGENT-RULES.md`, `02-STANDARDS.md`, `PLAN.md`, and `SCOPE.md`; replaced 3 non-null assertions in `CallDetailScreen.tsx` and `admin-privacy.ts` with narrowed locals |
 | 61-security-review | DONE | `e84b199` | Completed read-only ASVS security review (`0` critical, `0` high, `2` medium, `2` low) in `_state/SECURITY-REVIEW.md` |
 | 62-independent-review | DONE | `6e1af71` | Completed read-only independent review against `PILOT_SPEC.md`, `PRD.md`, `SCOPE.md`, `ARCHITECTURE.md`, and `ADR-001..004` in `_state/INDEPENDENT-REVIEW.md` |
-| 63-supply-chain-and-license-audit | DONE | pending-commit | Verified all 25 direct deps on `registry.npmjs.org`, `551/551` `sha512` lockfile digests, `0` `npm audit` vulns, SHA-pinned CI actions, and SPDX tree summary in `_state/DEPENDENCY-AUDIT.md` |
-| 70-deployment-staging | NOT STARTED | | |
+| 63-supply-chain-and-license-audit | DONE | `994d553` | Verified all 25 direct deps on `registry.npmjs.org`, `551/551` `sha512` lockfile digests, `0` `npm audit` vulns, SHA-pinned CI actions, and SPDX tree summary in `_state/DEPENDENCY-AUDIT.md` |
+| 70-deployment-staging | DONE | pending-commit | Added `docs/operations/STAGING-RUNBOOK.md`, `scripts/staging-smoke.ts`, zero-warning `next build`, and production-build HTTP smoke report in `_state/STAGING-SMOKE.md` (external client HTTPS host `NOT RUN` pending `ML-06`) |
 | 71-backup-restore-runbook | NOT STARTED | | |
 | 72-handover-docs | NOT STARTED | | |
 | 73-release-gate-audit | NOT STARTED | | |

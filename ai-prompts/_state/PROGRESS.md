@@ -35,8 +35,8 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 62-independent-review | DONE | `6e1af71` | Completed read-only independent review against `PILOT_SPEC.md`, `PRD.md`, `SCOPE.md`, `ARCHITECTURE.md`, and `ADR-001..004` in `_state/INDEPENDENT-REVIEW.md` |
 | 63-supply-chain-and-license-audit | DONE | `994d553` | Verified all 25 direct deps on `registry.npmjs.org`, `551/551` `sha512` lockfile digests, `0` `npm audit` vulns, SHA-pinned CI actions, and SPDX tree summary in `_state/DEPENDENCY-AUDIT.md` |
 | 70-deployment-staging | DONE | `e43e62b` | Added `docs/operations/STAGING-RUNBOOK.md`, `scripts/staging-smoke.ts`, zero-warning `next build`, and production-build HTTP smoke report in `_state/STAGING-SMOKE.md` (external client HTTPS host `NOT RUN` pending `ML-06`) |
-| 71-backup-restore-runbook | DONE | pending-commit | Added `scripts/backup.ts` (`AES-256-GCM`), `scripts/restore.ts` (isolated target guard), `tests/integration/backup-restore-71.test.ts`, `docs/operations/RUNBOOK.md`, and `_state/RESTORE-DRILL.md` |
-| 72-handover-docs | NOT STARTED | | |
+| 71-backup-restore-runbook | DONE | `7869925` | Added `scripts/backup.ts` (`AES-256-GCM`), `scripts/restore.ts` (isolated target guard), `tests/integration/backup-restore-71.test.ts`, `docs/operations/RUNBOOK.md`, and `_state/RESTORE-DRILL.md` |
+| 72-handover-docs | DONE | pending-commit | Added `docs/handover/{AS-BUILT,DATA-INVENTORY,SECRETS-AND-ROTATION,LIMITATIONS,DEPENDENCIES}.md` and `CHANGELOG.md` (`v0.1.0`) without modifying `HANDOVER.md` |
 | 73-release-gate-audit | NOT STARTED | | |
 | 90-bugfix, 91-change-request, 92-resume-context, 93-dependency-update | NOT STARTED | | utilities, run when needed |
 

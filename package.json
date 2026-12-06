@@ -27,6 +27,8 @@
     "db:migrate:down": "tsx scripts/migrate.ts down",
     "db:seed": "tsx scripts/seed.ts",
     "db:seed:volume": "tsx scripts/seed-volume.ts",
+    "db:backup": "tsx scripts/backup.ts",
+    "db:restore": "tsx scripts/restore.ts",
     "smoke:staging": "tsx scripts/staging-smoke.ts"
   },
   "dependencies": {

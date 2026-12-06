@@ -23,8 +23,8 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 38-ui-states-and-a11y | DONE | `87b73ba` | Consistent loading/empty/error/permission-denied states across all screens, skip-link, `ML-02` human status labels, ≥24px targets, zero-2D-scroll 320px/200%-zoom board reflow, and RTL/user-event tests |
 | 39-privacy-consent-retention | DONE | `ce8f152` | `_state/DATA-INVENTORY.md` technical draft, team-scoped dry-run-by-default contact correction & hard-erase hooks/scripts, and end-to-end log/error/URL redaction tests (`ML-X-06`) |
 | 50-unit-test-gap-pass | DONE | `281fcc7` | Added `tests/unit/domain-gap-pass-50.test.ts` covering 100% of pure policy, transition, CSV escaping, validator, soft-delete rule, version, ID, and redaction branches (`86.38%` stmts / `77.60%` branches) |
-| 51-integration-tests | DONE | pending-commit | Added `tests/integration/core-flows-51.test.ts` & `tests/helpers/synthetic-builders.ts` covering full F1–F5 lifecycle, direct-ID role denial matrix, 401/403/404/409/422/429 envelopes, pagination caps, and DB transaction rollback atomicity |
-| 52-e2e-acceptance | NOT STARTED | | |
+| 51-integration-tests | DONE | `c94c470` | Added `tests/integration/core-flows-51.test.ts` & `tests/helpers/synthetic-builders.ts` covering full F1–F5 lifecycle, direct-ID role denial matrix, 401/403/404/409/422/429 envelopes, pagination caps, and DB transaction rollback atomicity |
+| 52-e2e-acceptance | DONE | pending-commit | Added `tests/e2e/journeys-52.test.tsx`, `tests/helpers/in-process-http-bridge.ts`, and `tests/helpers/node-dom-setup.ts`; J1 & J2 passed 3 consecutive runs with zero flakiness |
 | 53-negative-security-privacy-tests | NOT STARTED | | |
 | 54-concurrency-idempotency-resilience | NOT STARTED | | |
 | 55-test-evidence-register | NOT STARTED | | |

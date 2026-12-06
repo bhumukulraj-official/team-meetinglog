@@ -390,29 +390,14 @@ export async function getScopedHistorySummary(
   const query = validateHistoryQuery(searchParams);
   const now = getClock().now();
 
-  // Compute permitted callIds, taskIds, and exportIds for this actor within their business
+  // Compute permitted callIds, taskIds, and exportIds for non-lead roles within their business.
+  // team_lead has business-wide visibility (isAuditResourceVisibleToRole returns true for team_lead),
+  // so team_lead queries task_events and task_assignments directly by business_id without materializing all IDs.
   const permittedCallIds = new Set<string>();
   const permittedTaskIds = new Set<string>();
   const permittedExportIds = new Set<string>();
 
-  if (actor.role === 'team_lead') {
-    const cRes = await db.query<{ id: string }>(
-      `SELECT id FROM call_records WHERE business_id = $1`,
-      [actor.businessId],
-    );
-    cRes.rows.forEach((r) => permittedCallIds.add(r.id));
-
-    const tRes = await db.query<{ id: string }>(`SELECT id FROM tasks WHERE business_id = $1`, [
-      actor.businessId,
-    ]);
-    tRes.rows.forEach((r) => permittedTaskIds.add(r.id));
-
-    const eRes = await db.query<{ id: string }>(
-      `SELECT id FROM export_batches WHERE business_id = $1`,
-      [actor.businessId],
-    );
-    eRes.rows.forEach((r) => permittedExportIds.add(r.id));
-  } else if (actor.role === 'rep') {
+  if (actor.role === 'rep') {
     const cRes = await db.query<{ id: string }>(
       `SELECT id FROM call_records WHERE business_id = $1 AND author_id = $2`,
       [actor.businessId, actor.userId],
@@ -495,14 +480,15 @@ export async function getScopedHistorySummary(
     deletedTasks = dtRes.rows.map((r) => mapTaskRow(r, now));
   }
 
-  const permittedTaskList = [...permittedTaskIds].filter(
-    (id) => !query.taskId || id === query.taskId,
-  );
-
   let taskEvents: TaskEventRecord[] = [];
   let taskAssignments: TaskAssignmentRecord[] = [];
 
-  if (permittedTaskList.length > 0) {
+  if (actor.role === 'team_lead') {
+    const evParams: unknown[] = [actor.businessId];
+    const evTaskClause = query.taskId ? `AND e.task_id = $2` : '';
+    if (query.taskId) {
+      evParams.push(query.taskId);
+    }
     const evRes = await db.query<{
       id: string;
       business_id: string;
@@ -518,10 +504,10 @@ export async function getScopedHistorySummary(
       `SELECT e.*, u.display_name AS actor_name
        FROM task_events e
        INNER JOIN users u ON u.business_id = e.business_id AND u.id = e.actor_id
-       WHERE e.business_id = $1 AND e.task_id = ANY($2::text[])
+       WHERE e.business_id = $1 ${evTaskClause}
        ORDER BY e.created_at DESC, e.id DESC
        LIMIT 100`,
-      [actor.businessId, permittedTaskList],
+      evParams,
     );
     taskEvents = evRes.rows.map((r) => ({
       id: r.id,
@@ -536,6 +522,7 @@ export async function getScopedHistorySummary(
       createdAt: toIso(r.created_at),
     }));
 
+    const asgTaskClause = query.taskId ? `AND a.task_id = $2` : '';
     const asgRes = await db.query<{
       id: string;
       business_id: string;
@@ -557,10 +544,10 @@ export async function getScopedHistorySummary(
        LEFT JOIN users from_u ON from_u.business_id = a.business_id AND from_u.id = a.from_owner_id
        INNER JOIN users to_u ON to_u.business_id = a.business_id AND to_u.id = a.to_owner_id
        INNER JOIN users by_u ON by_u.business_id = a.business_id AND by_u.id = a.actor_id
-       WHERE a.business_id = $1 AND a.task_id = ANY($2::text[])
+       WHERE a.business_id = $1 ${asgTaskClause}
        ORDER BY a.created_at DESC, a.id DESC
        LIMIT 100`,
-      [actor.businessId, permittedTaskList],
+      evParams,
     );
     taskAssignments = asgRes.rows.map((r) => ({
       id: r.id,
@@ -575,6 +562,85 @@ export async function getScopedHistorySummary(
       reason: r.reason,
       createdAt: toIso(r.created_at),
     }));
+  } else {
+    const permittedTaskList = [...permittedTaskIds].filter(
+      (id) => !query.taskId || id === query.taskId,
+    );
+
+    if (permittedTaskList.length > 0) {
+      const evRes = await db.query<{
+        id: string;
+        business_id: string;
+        task_id: string;
+        actor_id: string;
+        actor_name: string;
+        action: TaskEventAction;
+        from_state: TaskStatus | null;
+        to_state: TaskStatus;
+        reason: string | null;
+        created_at: Date | string;
+      }>(
+        `SELECT e.*, u.display_name AS actor_name
+         FROM task_events e
+         INNER JOIN users u ON u.business_id = e.business_id AND u.id = e.actor_id
+         WHERE e.business_id = $1 AND e.task_id = ANY($2::text[])
+         ORDER BY e.created_at DESC, e.id DESC
+         LIMIT 100`,
+        [actor.businessId, permittedTaskList],
+      );
+      taskEvents = evRes.rows.map((r) => ({
+        id: r.id,
+        businessId: r.business_id,
+        taskId: r.task_id,
+        actorId: r.actor_id,
+        actorName: r.actor_name,
+        action: r.action,
+        fromState: r.from_state,
+        toState: r.to_state,
+        reason: r.reason,
+        createdAt: toIso(r.created_at),
+      }));
+
+      const asgRes = await db.query<{
+        id: string;
+        business_id: string;
+        task_id: string;
+        from_owner_id: string | null;
+        from_owner_name: string | null;
+        to_owner_id: string;
+        to_owner_name: string;
+        actor_id: string;
+        actor_name: string;
+        reason: string | null;
+        created_at: Date | string;
+      }>(
+        `SELECT a.*,
+                from_u.display_name AS from_owner_name,
+                to_u.display_name AS to_owner_name,
+                by_u.display_name AS actor_name
+         FROM task_assignments a
+         LEFT JOIN users from_u ON from_u.business_id = a.business_id AND from_u.id = a.from_owner_id
+         INNER JOIN users to_u ON to_u.business_id = a.business_id AND to_u.id = a.to_owner_id
+         INNER JOIN users by_u ON by_u.business_id = a.business_id AND by_u.id = a.actor_id
+         WHERE a.business_id = $1 AND a.task_id = ANY($2::text[])
+         ORDER BY a.created_at DESC, a.id DESC
+         LIMIT 100`,
+        [actor.businessId, permittedTaskList],
+      );
+      taskAssignments = asgRes.rows.map((r) => ({
+        id: r.id,
+        businessId: r.business_id,
+        taskId: r.task_id,
+        fromOwnerId: r.from_owner_id,
+        fromOwnerName: r.from_owner_name,
+        toOwnerId: r.to_owner_id,
+        toOwnerName: r.to_owner_name,
+        actorId: r.actor_id,
+        actorName: r.actor_name,
+        reason: r.reason,
+        createdAt: toIso(r.created_at),
+      }));
+    }
   }
 
   const audRes = await db.query<{

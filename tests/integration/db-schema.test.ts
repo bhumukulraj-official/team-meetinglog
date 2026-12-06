@@ -147,7 +147,8 @@ describe('PostgreSQL schema invariants, triggers, migrations, and synthetic seed
       { role: 'team_lead', cnt: '1' },
     ]);
 
-    await migrateDown(db);
+    expect(await migrateDown(db)).toBe('0002_perf_indexes');
+    expect(await migrateDown(db)).toBe('0001_initial');
     const tablesAfterDown = await db.query<{ tablename: string }>(
       `SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename = 'call_records'`,
     );

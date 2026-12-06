@@ -18,13 +18,15 @@
     "test:integration": "vitest run tests/integration",
     "test:e2e": "vitest run tests/e2e",
     "test:security": "vitest run tests/security",
-    "test:concurrency": "vitest run tests/concurrency",
-    "test:a11y": "vitest run tests/a11y",
+    "test:concurrency": "vitest run tests/integration/concurrency-idempotency-54.test.tsx",
+    "test:a11y": "vitest run tests/integration/a11y-axe-56.test.tsx tests/integration/ui-states-a11y-38.test.tsx",
+    "test:perf": "vitest run tests/integration/perf-smoke-57.test.ts",
     "test:coverage": "vitest run --coverage",
     "audit": "npm audit --audit-level=high",
     "db:migrate": "tsx scripts/migrate.ts up",
     "db:migrate:down": "tsx scripts/migrate.ts down",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "db:seed:volume": "tsx scripts/seed-volume.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.1",

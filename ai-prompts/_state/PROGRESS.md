@@ -28,8 +28,8 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 53-negative-security-privacy-tests | DONE | `b0d998f` | Added spec-derived `tests/security/negative-security-privacy-53.test.ts` covering role-vs-forbidden-action matrix across all routes, cross-team & IDOR, mass assignment, stale writes, SQL/XSS/CSV injection, session rotation/CSRF/rate-limit/headers, and zero PII/note leakage |
 | 54-concurrency-idempotency-resilience | DONE | `ac37a30` | Added `tests/helpers/concurrency-barrier.ts` & `tests/integration/concurrency-idempotency-54.test.tsx`; 50-iteration barrier-synchronized board moves, call/task edits, reassignments, double-submit, export replay/retry, mid-tx rollback, and tie-order verified across 3 consecutive runs |
 | 55-test-evidence-register | NOT STARTED | | |
-| 56-accessibility-and-responsive-checks | DONE | pending-commit | Added `tests/integration/a11y-axe-56.test.tsx` (`axe-core` across all screens/states + keyboard-only J1 + contrast/reflow checks), fixed `--border` contrast (`#94a3b8` -> `#64748b`, `4.76:1`), and recorded `_state/A11Y-RESULTS.md` |
-| 57-performance-smoke | NOT STARTED | | |
+| 56-accessibility-and-responsive-checks | DONE | `be258ce` | Added `tests/integration/a11y-axe-56.test.tsx` (`axe-core` across all screens/states + keyboard-only J1 + contrast/reflow checks), fixed `--border` contrast (`#94a3b8` -> `#64748b`, `4.76:1`), and recorded `_state/A11Y-RESULTS.md` |
+| 57-performance-smoke | DONE | pending-commit | Added `scripts/seed-volume.ts` (8 users, 2,000 calls, 6,000 tasks, 200 exports), `db/migrations/0002_perf_indexes.{up,down}.sql`, `team_lead` history query optimization, `tests/integration/perf-smoke-57.test.ts` (latency + O(1) N+1 guards + `EXPLAIN ANALYZE`), and `_state/PERF-RESULTS.md` |
 | 60-self-review-and-human-pass | NOT STARTED | | |
 | 61-security-review | NOT STARTED | | |
 | 62-independent-review | NOT STARTED | | |

@@ -1,0 +1,11 @@
+node_modules/
+.next/
+coverage/
+.data/
+exports-data/
+backups-data/
+package-lock.json
+docs/
+internal-files/
+ai-prompts/
+README.md

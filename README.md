@@ -14,3 +14,17 @@
 5. [engineering/TESTING_STRATEGY.md](docs/engineering/TESTING_STRATEGY.md) — Pass/fail acceptance cases and release gate.
 6. [operations/DEPLOYMENT.md](docs/operations/DEPLOYMENT.md) — Environment, integration onboarding, deployment, backups and incident response.
 7. [handover/HANDOVER.md](docs/handover/HANDOVER.md) — Delivery evidence, ownership transfer and unresolved decisions.
+
+## Development commands
+
+- `npm ci --ignore-scripts` — install pinned dependencies from `package-lock.json`
+- `npm run format` / `npm run format:check` — format and check formatting with Prettier
+- `npm run lint` — run ESLint rules
+- `npm run typecheck` — run strict TypeScript checks (`tsc --noEmit`)
+- `npm test` — run full Vitest test suite (`test:unit`, `test:integration`, `test:e2e`, `test:security`, `test:concurrency`, `test:a11y`, `test:coverage`)
+- `npm run audit` — check dependencies for high/critical advisories (`npm audit --audit-level=high`)
+- `npm run build` — build production Next.js bundle
+- `npm run start` — run production Next.js server
+- `npm run dev` — run local development server
+- `npm run db:migrate` / `npm run db:migrate:down` — apply or roll back database migrations
+- `npm run db:seed` — seed two synthetic teams for development and verification

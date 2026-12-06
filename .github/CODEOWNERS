@@ -1,0 +1,8 @@
+# Placeholder handles — human repository owner must replace before enabling required code-owner reviews.
+* @REPLACE_WITH_STUDIO_LEAD_HANDLE
+/docs/ @REPLACE_WITH_STUDIO_LEAD_HANDLE @REPLACE_WITH_CLIENT_OWNER_HANDLE
+/internal-files/ @REPLACE_WITH_STUDIO_LEAD_HANDLE
+/.github/ @REPLACE_WITH_STUDIO_LEAD_HANDLE
+/db/migrations/ @REPLACE_WITH_STUDIO_LEAD_HANDLE
+/src/domain/access/ @REPLACE_WITH_STUDIO_LEAD_HANDLE
+/tests/security/ @REPLACE_WITH_STUDIO_LEAD_HANDLE

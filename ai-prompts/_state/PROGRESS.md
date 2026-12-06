@@ -21,8 +21,8 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 33-files-and-storage | DONE | `7ddaa98` | `PrivateFilesystemExportStorage` (`0700`/`0600`, path traversal & timeout guards), opaque key generator, `private, no-store` download headers, and no-upload assertion tests added |
 | 35-background-work | DONE | `bdd8320` | Restricted `createServiceActor`, `computeRetentionCutoff`, dry-run-by-default `runRetentionPurge` + `scripts/retention-purge.ts`, and `ML-X-05`/`ML-X-06` tests added |
 | 38-ui-states-and-a11y | DONE | `87b73ba` | Consistent loading/empty/error/permission-denied states across all screens, skip-link, `ML-02` human status labels, ≥24px targets, zero-2D-scroll 320px/200%-zoom board reflow, and RTL/user-event tests |
-| 39-privacy-consent-retention | DONE | pending-commit | `_state/DATA-INVENTORY.md` technical draft, team-scoped dry-run-by-default contact correction & hard-erase hooks/scripts, and end-to-end log/error/URL redaction tests (`ML-X-06`) |
-| 50-unit-test-gap-pass | NOT STARTED | | |
+| 39-privacy-consent-retention | DONE | `ce8f152` | `_state/DATA-INVENTORY.md` technical draft, team-scoped dry-run-by-default contact correction & hard-erase hooks/scripts, and end-to-end log/error/URL redaction tests (`ML-X-06`) |
+| 50-unit-test-gap-pass | DONE | pending-commit | Added `tests/unit/domain-gap-pass-50.test.ts` covering 100% of pure policy, transition, CSV escaping, validator, soft-delete rule, version, ID, and redaction branches (`86.38%` stmts / `77.60%` branches) |
 | 51-integration-tests | NOT STARTED | | |
 | 52-e2e-acceptance | NOT STARTED | | |
 | 53-negative-security-privacy-tests | NOT STARTED | | |

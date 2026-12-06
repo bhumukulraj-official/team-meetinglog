@@ -1,6 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { checkProtectedFilesList } from './guardrails-lib.mjs';
 
+if (process.env.GITHUB_EVENT_NAME === 'push') {
+  console.log('Protected-file check skipped on post-merge push (enforced on pull_request).');
+  process.exit(0);
+}
+
 const baseRef = process.env.BASE_REF ?? 'HEAD~1';
 const labels = (process.env.PR_LABELS ?? '')
   .split(',')

@@ -20,7 +20,7 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 24-audit-history-soft-delete | DONE | `0cc9526` | Versioned soft-delete/restore for calls & tasks (`ACTIVE_TASKS_EXIST`, `STALE_CALL`), scoped history read model & `HistoryScreen`, and `ML-X-01`/`ML-X-06` tests added |
 | 33-files-and-storage | DONE | `7ddaa98` | `PrivateFilesystemExportStorage` (`0700`/`0600`, path traversal & timeout guards), opaque key generator, `private, no-store` download headers, and no-upload assertion tests added |
 | 35-background-work | DONE | `bdd8320` | Restricted `createServiceActor`, `computeRetentionCutoff`, dry-run-by-default `runRetentionPurge` + `scripts/retention-purge.ts`, and `ML-X-05`/`ML-X-06` tests added |
-| 38-ui-states-and-a11y | DONE | pending-commit | Consistent loading/empty/error/permission-denied states across all screens, skip-link, `ML-02` human status labels, ≥24px targets, zero-2D-scroll 320px/200%-zoom board reflow, and RTL/user-event tests |
+| 38-ui-states-and-a11y | DONE | `87b73ba` | Consistent loading/empty/error/permission-denied states across all screens, skip-link, `ML-02` human status labels, ≥24px targets, zero-2D-scroll 320px/200%-zoom board reflow, and RTL/user-event tests |
 | 39-privacy-consent-retention | NOT STARTED | | |
 | 50-unit-test-gap-pass | NOT STARTED | | |
 | 51-integration-tests | NOT STARTED | | |

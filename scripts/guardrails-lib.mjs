@@ -46,7 +46,7 @@ export function scanSecretsInText(text) {
   return findings;
 }
 
-const SKIP_OR_ONLY_REGEX = /^\+.*\b(?:it|test|describe)\.(?:skip|only|todo)\s*\(/;
+const SKIP_OR_ONLY_REGEX = /^\+\s*(?:it|test|describe)\.(?:skip|only|todo)\s*\(/;
 
 export function checkTestIntegrityDiff(diffText, labels = []) {
   if (labels.includes('allow-test-change')) {

@@ -31,8 +31,8 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 56-accessibility-and-responsive-checks | DONE | `be258ce` | Added `tests/integration/a11y-axe-56.test.tsx` (`axe-core` across all screens/states + keyboard-only J1 + contrast/reflow checks), fixed `--border` contrast (`#94a3b8` -> `#64748b`, `4.76:1`), and recorded `_state/A11Y-RESULTS.md` |
 | 57-performance-smoke | DONE | `b0b7782` | Added `scripts/seed-volume.ts` (8 users, 2,000 calls, 6,000 tasks, 200 exports), `db/migrations/0002_perf_indexes.{up,down}.sql`, `team_lead` history query optimization, `tests/integration/perf-smoke-57.test.ts` (latency + O(1) N+1 guards + `EXPLAIN ANALYZE`), and `_state/PERF-RESULTS.md` |
 | 60-self-review-and-human-pass | DONE | `9c2f286` | Audited full branch diff against `01-AGENT-RULES.md`, `02-STANDARDS.md`, `PLAN.md`, and `SCOPE.md`; replaced 3 non-null assertions in `CallDetailScreen.tsx` and `admin-privacy.ts` with narrowed locals |
-| 61-security-review | DONE | pending-commit | Completed read-only ASVS security review (`0` critical, `0` high, `2` medium, `2` low) in `_state/SECURITY-REVIEW.md` |
-| 62-independent-review | NOT STARTED | | |
+| 61-security-review | DONE | `e84b199` | Completed read-only ASVS security review (`0` critical, `0` high, `2` medium, `2` low) in `_state/SECURITY-REVIEW.md` |
+| 62-independent-review | DONE | pending-commit | Completed read-only independent review against `PILOT_SPEC.md`, `PRD.md`, `SCOPE.md`, `ARCHITECTURE.md`, and `ADR-001..004` in `_state/INDEPENDENT-REVIEW.md` |
 | 63-supply-chain-and-license-audit | NOT STARTED | | |
 | 70-deployment-staging | NOT STARTED | | |
 | 71-backup-restore-runbook | NOT STARTED | | |

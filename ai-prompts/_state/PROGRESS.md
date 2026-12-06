@@ -25,8 +25,8 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 50-unit-test-gap-pass | DONE | `281fcc7` | Added `tests/unit/domain-gap-pass-50.test.ts` covering 100% of pure policy, transition, CSV escaping, validator, soft-delete rule, version, ID, and redaction branches (`86.38%` stmts / `77.60%` branches) |
 | 51-integration-tests | DONE | `c94c470` | Added `tests/integration/core-flows-51.test.ts` & `tests/helpers/synthetic-builders.ts` covering full F1–F5 lifecycle, direct-ID role denial matrix, 401/403/404/409/422/429 envelopes, pagination caps, and DB transaction rollback atomicity |
 | 52-e2e-acceptance | DONE | `d926102` | Added `tests/e2e/journeys-52.test.tsx`, `tests/helpers/in-process-http-bridge.ts`, and `tests/helpers/node-dom-setup.ts`; J1 & J2 passed 3 consecutive runs with zero flakiness |
-| 53-negative-security-privacy-tests | DONE | pending-commit | Added spec-derived `tests/security/negative-security-privacy-53.test.ts` covering role-vs-forbidden-action matrix across all routes, cross-team & IDOR, mass assignment, stale writes, SQL/XSS/CSV injection, session rotation/CSRF/rate-limit/headers, and zero PII/note leakage |
-| 54-concurrency-idempotency-resilience | NOT STARTED | | |
+| 53-negative-security-privacy-tests | DONE | `b0d998f` | Added spec-derived `tests/security/negative-security-privacy-53.test.ts` covering role-vs-forbidden-action matrix across all routes, cross-team & IDOR, mass assignment, stale writes, SQL/XSS/CSV injection, session rotation/CSRF/rate-limit/headers, and zero PII/note leakage |
+| 54-concurrency-idempotency-resilience | DONE | pending-commit | Added `tests/helpers/concurrency-barrier.ts` & `tests/integration/concurrency-idempotency-54.test.tsx`; 50-iteration barrier-synchronized board moves, call/task edits, reassignments, double-submit, export replay/retry, mid-tx rollback, and tie-order verified across 3 consecutive runs |
 | 55-test-evidence-register | NOT STARTED | | |
 | 56-accessibility-and-responsive-checks | NOT STARTED | | |
 | 57-performance-smoke | NOT STARTED | | |

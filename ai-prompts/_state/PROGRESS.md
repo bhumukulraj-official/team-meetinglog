@@ -37,7 +37,7 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 | 70-deployment-staging | DONE | `e43e62b` | Added `docs/operations/STAGING-RUNBOOK.md`, `scripts/staging-smoke.ts`, zero-warning `next build`, and production-build HTTP smoke report in `_state/STAGING-SMOKE.md` (external client HTTPS host `NOT RUN` pending `ML-06`) |
 | 71-backup-restore-runbook | DONE | `7869925` | Added `scripts/backup.ts` (`AES-256-GCM`), `scripts/restore.ts` (isolated target guard), `tests/integration/backup-restore-71.test.ts`, `docs/operations/RUNBOOK.md`, and `_state/RESTORE-DRILL.md` |
 | 72-handover-docs | DONE | `76d1c4e` | Added `docs/handover/{AS-BUILT,DATA-INVENTORY,SECRETS-AND-ROTATION,LIMITATIONS,DEPENDENCIES}.md` and `CHANGELOG.md` (`v0.1.0`) without modifying `HANDOVER.md` |
-| 73-release-gate-audit | DONE | pending-commit | Completed read-only M1/M2/M3 release-gate audit in `_state/RELEASE-GATE.md` (`0` Critical/High, `14/15` automated `TEST_EVIDENCE` cases `PASS`, `ML-X-07` local `PASS` / external client host `NOT RUN`, `ML-01..ML-07` & counsel items gated for human sign-off) |
+| 73-release-gate-audit | DONE | `17188b1` | Completed read-only M1/M2/M3 release-gate audit in `_state/RELEASE-GATE.md` (`0` Critical/High, `14/15` automated `TEST_EVIDENCE` cases `PASS`, `ML-X-07` local `PASS` / external client host `NOT RUN`, `ML-01..ML-07` & counsel items gated for human sign-off) |
 | 90-bugfix, 91-change-request, 92-resume-context, 93-dependency-update | NOT STARTED | | utilities, run when needed |
 
 Skipped by design: 30 (no integration contract), 32 (no payments), 34 (no LLM), 36 (no realtime).
@@ -48,21 +48,21 @@ Skipped by design: 30 (no integration contract), 32 (no payments), 34 (no LLM), 
 
 | Case | Owning prompt | Level | Also proven in | Status |
 |---|---|---|---|---|
-| ML-F1-P | 20 | unit + integration | 52 | NOT RUN |
-| ML-F1-F | 20 | unit + integration | 53 | NOT RUN |
-| ML-F2-P | 21 | unit + integration | 52 | NOT RUN |
-| ML-F2-F | 21 | unit + integration | 53 | NOT RUN |
-| ML-F3-P | 22 | unit + integration | 52 | NOT RUN |
-| ML-F3-F | 22 | unit + integration | 53, 54 | NOT RUN |
-| ML-F4-P | 23 | unit + integration | 52 | NOT RUN |
-| ML-F4-F | 23 | unit + integration | 33, 53 | NOT RUN |
-| ML-X-01 transitions, reopen, delete/restore, export failure | 22, 23, 24 | unit + integration | 50, 51 | NOT RUN |
-| ML-X-02 rep vs owner vs lead on direct IDs, assignment, columns, export | 15 | unit + integration | 52, 53 | NOT RUN |
-| ML-X-03 concurrent board moves and edits | 54 | integration | 22 | NOT RUN |
-| ML-X-04 CSV filter, columns, order, escaping, idempotent re-export | 23 | unit + integration | 54 | NOT RUN |
-| ML-X-05 anonymous/cross-team denied; worker cannot approve/reassign/delete | 15 | integration | 53 | NOT RUN |
-| ML-X-06 no call/task data in logs or URLs; audit and retention | 16, 24 | unit + integration | 39, 53 | NOT RUN |
-| ML-X-07 staging smoke, restore, representative verification | 70, 71 | manual | 55 | NOT RUN |
+| ML-F1-P | 20 | unit + integration | 52 | PASS |
+| ML-F1-F | 20 | unit + integration | 53 | PASS |
+| ML-F2-P | 21 | unit + integration | 52 | PASS |
+| ML-F2-F | 21 | unit + integration | 53 | PASS |
+| ML-F3-P | 22 | unit + integration | 52 | PASS |
+| ML-F3-F | 22 | unit + integration | 53, 54 | PASS |
+| ML-F4-P | 23 | unit + integration | 52 | PASS |
+| ML-F4-F | 23 | unit + integration | 33, 53 | PASS |
+| ML-X-01 transitions, reopen, delete/restore, export failure | 22, 23, 24 | unit + integration | 50, 51 | PASS |
+| ML-X-02 rep vs owner vs lead on direct IDs, assignment, columns, export | 15 | unit + integration | 52, 53 | PASS |
+| ML-X-03 concurrent board moves and edits | 54 | integration | 22 | PASS |
+| ML-X-04 CSV filter, columns, order, escaping, idempotent re-export | 23 | unit + integration | 54 | PASS |
+| ML-X-05 anonymous/cross-team denied; worker cannot approve/reassign/delete | 15 | integration | 53 | PASS |
+| ML-X-06 no call/task data in logs or URLs; audit and retention | 16, 24 | unit + integration | 39, 53 | PASS |
+| ML-X-07 staging smoke, restore, representative verification | 70, 71 | manual | 55 | PARTIAL (LOCAL PASS / EXTERNAL HOST NOT RUN) |
 
 E2E journeys (prompt 52): J1 rep records call, creates task, moves, approves, exports. J2 task owner sees only assigned work and cannot export.
 

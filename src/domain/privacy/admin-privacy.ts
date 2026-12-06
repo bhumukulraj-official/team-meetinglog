@@ -130,9 +130,9 @@ export async function hardEraseCustomerContent(
 ): Promise<HardEraseReport> {
   await assertPrivacyAdminActor(db, actor, options.businessId, 'content.hard_erase');
 
-  const hasContact = Boolean(options.contactLabel && options.contactLabel.trim());
-  const hasCallId = Boolean(options.callId && options.callId.trim());
-  if (!hasContact && !hasCallId) {
+  const trimmedContact = options.contactLabel?.trim() ?? '';
+  const trimmedCallId = options.callId?.trim() ?? '';
+  if (!trimmedContact && !trimmedCallId) {
     throw validationError('Either contactLabel or callId is required for hard erase');
   }
 
@@ -144,14 +144,14 @@ export async function hardEraseCustomerContent(
   }
 
   const nowIso = getClock().now().toISOString();
-  const callsRes = hasCallId
+  const callsRes = trimmedCallId
     ? await db.query<{ id: string }>(
         `SELECT id
          FROM call_records
          WHERE business_id = $1
            AND id = $2
            AND purged_at IS NULL`,
-        [options.businessId, options.callId!.trim()],
+        [options.businessId, trimmedCallId],
       )
     : await db.query<{ id: string }>(
         `SELECT id
@@ -160,7 +160,7 @@ export async function hardEraseCustomerContent(
            AND contact_label = $2
            AND purged_at IS NULL
          ORDER BY id ASC`,
-        [options.businessId, options.contactLabel!.trim()],
+        [options.businessId, trimmedContact],
       );
 
   const callIds = callsRes.rows.map((r) => r.id);

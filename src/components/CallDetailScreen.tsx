@@ -290,11 +290,13 @@ export function CallDetailScreen({ callId }: { callId: string }) {
       setTaskError(body.error?.message ?? 'Could not update task.');
       return;
     }
-    if (body.assignments) {
-      setAssignmentsByTask((prev) => ({ ...prev, [body.task!.id]: body.assignments! }));
+    const updatedTask = body.task;
+    const updatedAssignments = body.assignments;
+    if (updatedAssignments) {
+      setAssignmentsByTask((prev) => ({ ...prev, [updatedTask.id]: updatedAssignments }));
     }
     setEditingTaskId(null);
-    setAnnouncement(`Updated task "${body.task.title}" to v${body.task.version}.`);
+    setAnnouncement(`Updated task "${updatedTask.title}" to v${updatedTask.version}.`);
     loadCall();
   }
 

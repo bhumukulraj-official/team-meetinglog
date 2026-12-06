@@ -6,21 +6,21 @@ Build agents update this file at the end of every stage. Statuses: `NOT STARTED`
 
 | Prompt | Status | Commit / PR | Notes |
 |---|---|---|---|
-| 10-discovery-spec-lock | NOT STARTED | | |
-| 11-plan | NOT STARTED | | |
-| 12-scaffold | NOT STARTED | | |
-| 13-ci-guardrails | NOT STARTED | | |
-| 14-data-model | NOT STARTED | | |
-| 15-auth-permissions | NOT STARTED | | |
-| 16-cross-cutting-foundations | NOT STARTED | | |
-| 20-feature-F1 | NOT STARTED | | |
-| 21-feature-F2 | NOT STARTED | | |
-| 22-feature-F3 | NOT STARTED | | |
-| 23-feature-F4 | NOT STARTED | | |
-| 24-audit-history-soft-delete | NOT STARTED | | |
-| 33-files-and-storage | NOT STARTED | | |
-| 35-background-work | NOT STARTED | | |
-| 38-ui-states-and-a11y | NOT STARTED | | |
+| 10-discovery-spec-lock | DONE | `99b60ef` | Spec lock ledger created in `_state/SPEC-LOCK.md` with conservative defaults (`OPEN` pending human owner sign-off) |
+| 11-plan | DONE | `9f4149d` | Thin-slice architecture, dependency allow-list, and case mapping written in `_state/PLAN.md` |
+| 12-scaffold | DONE | `881f03b` | Next.js 16.5.0 + TypeScript + Vitest + ESLint + Prettier scaffolded; env validation, `.env.example`, `.cursorignore`, `AGENTS.md`, README commands green |
+| 13-ci-guardrails | DONE | `70320b6` | SHA-pinned GitHub Actions CI, `CODEOWNERS`, PR template, and tested secret/bidi/test-integrity/protected-file/commit guardrails added |
+| 14-data-model | DONE | `6e8b9a6` | PostgreSQL schema, composite team FKs, append-only triggers, reversible migrations, and two-team synthetic seed added |
+| 15-auth-permissions | DONE | `ce0aad8` | Argon2id sessions, rotation, CSRF, login rate limit, `can()` role policy, guard, provisioning script, and `ML-X-02`/`ML-X-05` tests added |
+| 16-cross-cutting-foundations | DONE | `0e2ffa3` | Redacting JSON logger, error envelope, security headers, `/api/health/{live,ready}`, `assertVersion`, `withIdempotencyKey`, `recordAudit`, and denial audit wiring added |
+| 20-feature-F1 | DONE | `041c0c2` | Golden-example typed call records domain, routes, UI (`CallsScreen`, `CallDetailScreen`, `LoginForm`, `AppShell`), and `ML-F1-P/F` tests added |
+| 21-feature-F2 | DONE | `c2da6d1` | Linked tasks domain, assignment/event history, `Asia/Kolkata` overdue projection, routes, `CallDetailScreen` task UI, and `ML-F2-P/F` tests added |
+| 22-feature-F3 | DONE | `f869e0d` | Pure board transition & ordering module, `TaskEvent` writes, board read model, move/approve/reopen routes, keyboard-accessible `BoardScreen`, and `ML-F3-P/F` + `ML-X-01` tests added |
+| 23-feature-F4 | DONE | `978e59f` | Formula-safe RFC 4180 CSV encoder, allow-listed `ExportBatch` domain & idempotency, storage interface, export/download routes, `ExportsScreen`, and `ML-F4-P/F` + `ML-X-04` tests added |
+| 24-audit-history-soft-delete | DONE | `0cc9526` | Versioned soft-delete/restore for calls & tasks (`ACTIVE_TASKS_EXIST`, `STALE_CALL`), scoped history read model & `HistoryScreen`, and `ML-X-01`/`ML-X-06` tests added |
+| 33-files-and-storage | DONE | `7ddaa98` | `PrivateFilesystemExportStorage` (`0700`/`0600`, path traversal & timeout guards), opaque key generator, `private, no-store` download headers, and no-upload assertion tests added |
+| 35-background-work | DONE | `bdd8320` | Restricted `createServiceActor`, `computeRetentionCutoff`, dry-run-by-default `runRetentionPurge` + `scripts/retention-purge.ts`, and `ML-X-05`/`ML-X-06` tests added |
+| 38-ui-states-and-a11y | DONE | pending-commit | Consistent loading/empty/error/permission-denied states across all screens, skip-link, `ML-02` human status labels, ≥24px targets, zero-2D-scroll 320px/200%-zoom board reflow, and RTL/user-event tests |
 | 39-privacy-consent-retention | NOT STARTED | | |
 | 50-unit-test-gap-pass | NOT STARTED | | |
 | 51-integration-tests | NOT STARTED | | |
